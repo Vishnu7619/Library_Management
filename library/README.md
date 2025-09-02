@@ -101,7 +101,7 @@ library/
        id SERIAL PRIMARY KEY,
        name VARCHAR(255) NOT NULL,
        bio TEXT,
-       authors_code VARCHAR(100)
+       authors_code VARCHAR(100) NOT NULl DEFAULT CONCAT('AUTH-',LPAD(NEXTVAL('AUTHOR_ID_SERIAL')::TEXT,5,'0'))
    );
    
    -- Create Books table
